@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sayfa · Hello Scripts</title>
+  <title>Modlar · Hello Scripts</title>
   
   <script>
     // GİRİŞ KONTROLÜ
@@ -33,6 +33,17 @@
     .page-content h1 { color: var(--green); border-bottom: 1px solid var(--line); padding-bottom: 15px; margin-bottom: 30px; }
     .page-content p { color: var(--muted); font-size: 15px; }
     
+    /* MOD KARTLARI İÇİN ÖZEL TASARIM */
+    .mod-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; margin-top: 30px; }
+    .mod-card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; transition: transform 0.2s, border-color 0.2s; }
+    .mod-card:hover { transform: translateY(-5px); border-color: var(--green); }
+    .mod-card img { width: 100%; height: 180px; object-fit: cover; border-bottom: 1px solid var(--line); }
+    .mod-body { padding: 20px; display: flex; flex-direction: column; flex-grow: 1; }
+    .mod-body h3 { margin: 0 0 10px 0; font-size: 18px; color: white; }
+    .mod-body p { margin: 0 0 20px 0; font-size: 13px; color: var(--muted); flex-grow: 1; }
+    .mod-btn { background: var(--green); color: #090d0d; padding: 10px 15px; border-radius: 8px; font-weight: bold; font-size: 13px; text-align: center; transition: filter 0.2s; }
+    .mod-btn:hover { filter: brightness(1.1); }
+    
     footer{background:#080c0b;border-top:1px solid var(--line);padding:50px 0 20px}
     .footer-main{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px;margin-bottom:40px}
     .footer-brand p{color:var(--muted);font-size:12px;margin-top:15px;max-width:300px}
@@ -58,15 +69,53 @@
         <a href="anticheat.html">Anti-Cheat</a>
         <a href="mlo.html">MLO</a>
       </nav>
-      <!-- ÇIKIŞ YAP (Hafızayı temizler) -->
       <div><a class="nav-cta" href="giris.html" onclick="localStorage.removeItem('isLoggedIn');">Çıkış Yap ↗</a></div>
     </div>
   </header>
 
   <main class="container page-content">
-    <!-- BURAYA İÇERİKLERİNİ EKLE -->
-    <h1>Sayfa Başlığı</h1>
-    <p>Burası senin içeriklerini ekleyeceğin alan. Artık hesaptan atmayacak.</p>
+    
+    <h1>Modlar</h1>
+    <p>Sunucunuz için en kaliteli araç ve modlar.</p>
+
+    <div class="mod-grid">
+      
+      <!-- 1. MOD KARTI BAŞLANGIÇ (Bunu kopyalayarak çoğaltabilirsin) -->
+      <div class="mod-card">
+        <!-- Resim linki kısmı, kendi modunun resmini buraya yapıştır -->
+        <img src="https://via.placeholder.com/400x200/101717/4ce0ae?text=Mod+Resmi" alt="Araba Modu">
+        <div class="mod-body">
+          <h3>Araba Modu Paketi</h3>
+          <p>Sunucunuz için özel olarak hazırlanmış en yeni araçlar ve modifiye paketleri.</p>
+          <!-- İndirme linki kısmı, dosya adını buraya yaz -->
+          <a href="araba-modu.zip" download class="mod-btn">İndir</a>
+        </div>
+      </div>
+      <!-- 1. MOD KARTI BİTİŞ -->
+
+      <!-- 2. MOD KARTI BAŞLANGIÇ -->
+      <div class="mod-card">
+        <img src="https://via.placeholder.com/400x200/101717/4ce0ae?text=Mod+Resmi" alt="Silah Modu">
+        <div class="mod-body">
+          <h3>Gerçekçi Silah Modu</h3>
+          <p>Yüksek kaliteli doku paketleri ve gerçekçi silah sesleri ile oyunun keyfini çıkarın.</p>
+          <a href="silah-modu.zip" download class="mod-btn">İndir</a>
+        </div>
+      </div>
+      <!-- 2. MOD KARTI BİTİŞ -->
+
+      <!-- 3. MOD KARTI BAŞLANGIÇ -->
+      <div class="mod-card">
+        <img src="https://via.placeholder.com/400x200/101717/4ce0ae?text=Mod+Resmi" alt="Kıyafet Modu">
+        <div class="mod-body">
+          <h3>Kıyafet Modu</h3>
+          <p>Karakteriniz için özel tasarım kıyafetler, aksesuarlar ve daha fazlası.</p>
+          <a href="kiyafet-modu.zip" download class="mod-btn">İndir</a>
+        </div>
+      </div>
+      <!-- 3. MOD KARTI BİTİŞ -->
+
+    </div>
   </main>
 
   <footer>
