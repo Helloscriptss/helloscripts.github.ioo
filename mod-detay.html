@@ -20,7 +20,6 @@
     .nav-links a{color:#aab8b3;font-size:12px;font-weight:700;padding:10px 13px;border-radius:9px;transition:.2s}
     .nav-links a:hover,.nav-links a.active{background:rgba(76,224,174,.1);color:var(--green)}
     .nav-cta{background:#ff4d4d;color:white;padding:11px 16px;border-radius:10px;font-size:12px;font-weight:800}
-    
     .page-content { min-height: 60vh; padding: 50px 0; }
     .detail-container { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; background: var(--surface); border: 1px solid var(--line); border-radius: 15px; padding: 40px; margin-top: 30px; }
     .detail-img { width: 100%; border-radius: 12px; border: 1px solid var(--line); }
@@ -31,7 +30,6 @@
     .download-btn:hover { filter: brightness(1.1); transform: translateY(-2px); }
     .back-link { display: inline-block; margin-bottom: 20px; color: var(--muted); font-size: 14px; font-weight: bold; }
     .back-link:hover { color: var(--green); }
-
     footer{background:#080c0b;border-top:1px solid var(--line);padding:50px 0 20px; margin-top: 80px;}
     .footer-main{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px;margin-bottom:40px}
     .footer-brand p{color:var(--muted);font-size:12px;margin-top:15px;max-width:300px}
@@ -84,36 +82,19 @@
   </footer>
 
   <script>
-    // URL'den mod adını al (?mod=araba gibi)
     const urlParams = new URLSearchParams(window.location.search);
     const mod = urlParams.get('mod');
 
-    // Mod bilgilerini buraya tanımlıyoruz (İstediğin kadar çoğaltabilirsin)
     const modBilgileri = {
-      'araba': {
-        baslik: 'Araba Modu Paketi',
-        meta: 'Kategori: Araçlar | Boyut: 45 MB',
-        aciklama: 'Sunucunuz için özel olarak hazırlanmış en yeni araçlar ve modifiye paketleri. Yüksek kaliteli dokular, optimize edilmiş modeller ve sorunsuz bir sürüş deneyimi sunar.',
-        resim: 'https://via.placeholder.com/600x400/101717/4ce0ae?text=Araba+Modu',
-        link: 'araba-modu.zip'
-      },
-      'silah': {
-        baslik: 'Gerçekçi Silah Modu',
-        meta: 'Kategori: Silahlar | Boyut: 20 MB',
-        aciklama: 'Yüksek kaliteli doku paketleri ve gerçekçi silah sesleri ile oyunun keyfini çıkarın.',
-        resim: 'https://via.placeholder.com/600x400/101717/4ce0ae?text=Silah+Modu',
-        link: 'silah-modu.zip'
-      },
-      'kiyafet': {
-        baslik: 'Kıyafet Modu',
-        meta: 'Kategori: Kıyafetler | Boyut: 15 MB',
-        aciklama: 'Karakteriniz için özel tasarım kıyafetler, aksesuarlar ve daha fazlası.',
-        resim: 'https://via.placeholder.com/600x400/101717/4ce0ae?text=Kiyafet+Modu',
-        link: 'kiyafet-modu.zip'
+      'norecoil': {
+        baslik: 'Norecoil Modu',
+        meta: 'Kategori: Silahlar | Format: RAR',
+        aciklama: 'Silah geri tepmesini sıfırlayan, nişan almayı kolaylaştıran özel mod. Sunucunuzda hile avantajı sağlar.',
+        resim: 'https://via.placeholder.com/600x400/101717/4ce0ae?text=Norecoil+Modu',
+        link: 'norecoil.rar'
       }
     };
 
-    // Seçilen modun bilgilerini sayfaya yazdır
     if (mod && modBilgileri[mod]) {
       document.getElementById('mod-baslik').innerText = modBilgileri[mod].baslik;
       document.getElementById('mod-meta').innerText = modBilgileri[mod].meta;
@@ -125,7 +106,7 @@
       indirBtn.innerText = modBilgileri[mod].baslik + ' İndir';
     } else {
       document.getElementById('mod-baslik').innerText = "Mod Bulunamadı";
-      document.getElementById('mod-aciklama').innerText = "Lütfen geçerli bir mod seçin.";
+      document.getElementById('mod-aciklama').innerText = "Lütfen modlar sayfasından bir mod seçin.";
       document.getElementById('indir-btn').style.display = 'none';
     }
   </script>
