@@ -4,20 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Modlar · Hello Scripts</title>
-  
   <script>
-    // GİRİŞ KONTROLÜ
-    if(localStorage.getItem('isLoggedIn') !== 'true') {
-      window.location.href = 'giris.html';
-    }
+    if(localStorage.getItem('isLoggedIn') !== 'true') { window.location.href = 'giris.html'; }
   </script>
-
   <style>
     :root { color-scheme: dark; --bg:#090d0d; --surface:#101717; --text:#f2f6f4; --muted:#9baaa6; --line:rgba(224,255,246,.09); --green:#4ce0ae; }
-    *{box-sizing:border-box} 
-    body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif;line-height:1.6;}
-    a{color:inherit;text-decoration:none}
-    
+    *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif;line-height:1.6;} a{color:inherit;text-decoration:none}
     .container{width:min(1180px,calc(100% - 40px));margin-inline:auto}
     .announcement{min-height:36px;display:flex;align-items:center;justify-content:center;background:#12352c;color:#c7f6e4;font-size:11px;font-weight:800;letter-spacing:1.3px;text-transform:uppercase}
     .site-header{position:sticky;top:0;z-index:20;background:rgba(8,13,13,.95);border-bottom:1px solid var(--line);backdrop-filter:blur(15px)}
@@ -28,12 +20,10 @@
     .nav-links a{color:#aab8b3;font-size:12px;font-weight:700;padding:10px 13px;border-radius:9px;transition:.2s}
     .nav-links a:hover,.nav-links a.active{background:rgba(76,224,174,.1);color:var(--green)}
     .nav-cta{background:#ff4d4d;color:white;padding:11px 16px;border-radius:10px;font-size:12px;font-weight:800}
-    
     .page-content { min-height: 60vh; padding: 80px 0; }
     .page-content h1 { color: var(--green); border-bottom: 1px solid var(--line); padding-bottom: 15px; margin-bottom: 30px; }
     .page-content p { color: var(--muted); font-size: 15px; }
     
-    /* MOD KARTLARI İÇİN ÖZEL TASARIM */
     .mod-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; margin-top: 30px; }
     .mod-card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; transition: transform 0.2s, border-color 0.2s; }
     .mod-card:hover { transform: translateY(-5px); border-color: var(--green); }
@@ -50,14 +40,11 @@
     .footer-column h4{font-size:12px;margin-bottom:15px;color:var(--green);text-transform:uppercase}
     .footer-column a{display:block;color:var(--muted);font-size:12px;margin-bottom:10px}
     .footer-bottom{border-top:1px solid var(--line);padding-top:20px;display:flex;justify-content:space-between;font-size:11px;color:var(--muted)}
-    
     @media(max-width:768px){.nav-links{display:none}.footer-main{grid-template-columns:1fr}}
   </style>
 </head>
 <body>
-
   <div class="announcement">✦ HELLO SCRIPTS TOPLULUĞUNA HOŞ GELDİNİZ ✦</div>
-  
   <header class="site-header">
     <div class="container nav">
       <a class="brand" href="index.html"><span class="brand-mark">H</span> HELLO SCRIPTS</a>
@@ -74,46 +61,43 @@
   </header>
 
   <main class="container page-content">
-    
     <h1>Modlar</h1>
     <p>Sunucunuz için en kaliteli araç ve modlar.</p>
 
     <div class="mod-grid">
       
-      <!-- 1. MOD KARTI BAŞLANGIÇ (Bunu kopyalayarak çoğaltabilirsin) -->
+      <!-- 1. MOD KARTI -->
       <div class="mod-card">
-        <!-- Resim linki kısmı, kendi modunun resmini buraya yapıştır -->
-        <img src="https://via.placeholder.com/400x200/101717/4ce0ae?text=Mod+Resmi" alt="Araba Modu">
+        <img src="https://via.placeholder.com/400x200/101717/4ce0ae?text=Araba+Modu" alt="Araba Modu">
         <div class="mod-body">
           <h3>Araba Modu Paketi</h3>
           <p>Sunucunuz için özel olarak hazırlanmış en yeni araçlar ve modifiye paketleri.</p>
-          <!-- İndirme linki kısmı, dosya adını buraya yaz -->
-          <a href="araba-modu.zip" download class="mod-btn">İndir</a>
+          <!-- BURASI DETAY SAYFASINA GİDİYOR -->
+          <a href="mod-detay.html?mod=araba" class="mod-btn">İncele & İndir</a>
         </div>
       </div>
-      <!-- 1. MOD KARTI BİTİŞ -->
 
-      <!-- 2. MOD KARTI BAŞLANGIÇ -->
+      <!-- 2. MOD KARTI -->
       <div class="mod-card">
-        <img src="https://via.placeholder.com/400x200/101717/4ce0ae?text=Mod+Resmi" alt="Silah Modu">
+        <img src="https://via.placeholder.com/400x200/101717/4ce0ae?text=Silah+Modu" alt="Silah Modu">
         <div class="mod-body">
           <h3>Gerçekçi Silah Modu</h3>
-          <p>Yüksek kaliteli doku paketleri ve gerçekçi silah sesleri ile oyunun keyfini çıkarın.</p>
-          <a href="silah-modu.zip" download class="mod-btn">İndir</a>
+          <p>Yüksek kaliteli doku paketleri ve gerçekçi silah sesleri.</p>
+          <!-- BURASI DETAY SAYFASINA GİDİYOR -->
+          <a href="mod-detay.html?mod=silah" class="mod-btn">İncele & İndir</a>
         </div>
       </div>
-      <!-- 2. MOD KARTI BİTİŞ -->
 
-      <!-- 3. MOD KARTI BAŞLANGIÇ -->
+      <!-- 3. MOD KARTI -->
       <div class="mod-card">
-        <img src="https://via.placeholder.com/400x200/101717/4ce0ae?text=Mod+Resmi" alt="Kıyafet Modu">
+        <img src="https://via.placeholder.com/400x200/101717/4ce0ae?text=Kiyafet+Modu" alt="Kıyafet Modu">
         <div class="mod-body">
           <h3>Kıyafet Modu</h3>
-          <p>Karakteriniz için özel tasarım kıyafetler, aksesuarlar ve daha fazlası.</p>
-          <a href="kiyafet-modu.zip" download class="mod-btn">İndir</a>
+          <p>Karakteriniz için özel tasarım kıyafetler ve aksesuarlar.</p>
+          <!-- BURASI DETAY SAYFASINA GİDİYOR -->
+          <a href="mod-detay.html?mod=kiyafet" class="mod-btn">İncele & İndir</a>
         </div>
       </div>
-      <!-- 3. MOD KARTI BİTİŞ -->
 
     </div>
   </main>
@@ -121,24 +105,11 @@
   <footer>
     <div class="container">
       <div class="footer-main">
-        <div class="footer-brand">
-          <a class="brand" href="index.html"><span class="brand-mark">H</span> HELLO SCRIPTS</a>
-          <p>FiveM ve rol yapma meraklıları için bir topluluk alanı.</p>
-        </div>
-        <div class="footer-column">
-          <h4>Navigasyon</h4>
-          <a href="index.html">Ana Sayfa</a>
-          <a href="mods.html">Modlar</a>
-          <a href="scripts.html">Scriptler</a>
-        </div>
-        <div class="footer-column">
-          <h4>Bilgi</h4>
-          <a href="giris.html" onclick="localStorage.removeItem('isLoggedIn');">Çıkış Yap</a>
-        </div>
+        <div class="footer-brand"><a class="brand" href="index.html"><span class="brand-mark">H</span> HELLO SCRIPTS</a><p>FiveM ve rol yapma meraklıları için bir topluluk alanı.</p></div>
+        <div class="footer-column"><h4>Navigasyon</h4><a href="index.html">Ana Sayfa</a><a href="mods.html">Modlar</a><a href="scripts.html">Scriptler</a></div>
+        <div class="footer-column"><h4>Bilgi</h4><a href="giris.html" onclick="localStorage.removeItem('isLoggedIn');">Çıkış Yap</a></div>
       </div>
-      <div class="footer-bottom">
-        <span>© 2026 Hello Scripts. Tüm hakları saklıdır.</span>
-      </div>
+      <div class="footer-bottom"><span>© 2026 Hello Scripts. Tüm hakları saklıdır.</span></div>
     </div>
   </footer>
 </body>
